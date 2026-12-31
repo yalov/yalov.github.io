@@ -31,11 +31,11 @@ language: ru
 
 ### Добавить описания
 
-<a href="/assets/icalendar-proceed.py" download>Скачайте скрипт</a> и положите его рядом с файлом `.ics`. Откройте терминал в этой папке. Например, для международных праздников выполните следующие команды.
+Скачайте [скрипт с GitHub Gist](https://gist.github.com/yalov/055e636e6bfc35c7d7b096aa8aa26c0d) кнопкой **Download ZIP**, распакуйте архив и положите `calend-enrich.py` рядом с файлом `.ics`. Откройте терминал в этой папке. Например, для международных праздников выполните следующие команды.
 
 ```bash
 python -m pip install icalendar requests trafilatura
-python icalendar-proceed.py ical-wholeworld.ics
+python calend-enrich.py ical-wholeworld.ics
 ```
 
 Рядом с исходным файлом появится `ical-wholeworld-out.ics`. Скрипт загружает по одной статье на каждый праздник, поэтому обработка большого календаря может занять несколько минут. Если статью получить не удалось, в событии останется краткое описание. Загруженные тексты сохраняются в папке `fetched` для повторного использования.
@@ -45,8 +45,10 @@ python icalendar-proceed.py ical-wholeworld.ics
 Вместо ручного скачивания можно указать ожидаемый год и затем обработать всю папку. Пример для 2026 года.
 
 ```bash
-python icalendar-proceed.py --download 2026
-python icalendar-proceed.py 2026
+python calend-enrich.py --download 2026
+python calend-enrich.py 2026
 ```
 
 Год в команде задаёт имя папки и служит для проверки дат. Calend.ru обновляет файлы по тем же ссылкам. Если сайт ещё отдаёт прошлогодний календарь, скрипт сообщит об этом и не сохранит его под новым годом.
+
+{% gist 055e636e6bfc35c7d7b096aa8aa26c0d %}
