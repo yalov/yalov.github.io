@@ -1,10 +1,10 @@
 ---
 layout: post
-title: Календарь праздников - 2023
+title: Календарь праздников
 
 post_on_sidebar: true
 
-date: 2023-01-01
+date: 2027-01-01
 
 tag:
   - праздник
@@ -17,30 +17,62 @@ category:
 language: ru
 ---
 
-Календари праздников можно скачать на calend.ru и дополнить полными описаниями с помощью Python-скрипта.<!--more-->
+Календари праздников с [Calend.ru](https://www.calend.ru/) можно скачать в формате iCalendar (`.ics`). Python-скрипт объединит несколько календарей, уберёт дубликаты и добавит полные описания праздников.<!--more-->
 
 ### Скачать календарь
 
-На сайте [calend.ru](http://calend.ru) праздники собраны по категориям.
-Можно либо скачать по прямой ссылке один из представленных ниже календарей, либо создать на сайте свой календарь праздников и скачать `iCal`.
+| Праздники | Страны |
+|---|---|
+| `WW` [Международные праздники](https://www.calend.ru/ical/ical-wholeworld.ics) | `RU` [Россия](https://www.calend.ru/ical/ical-russtate.ics) |
+| `UN` [Праздники ООН](https://www.calend.ru/ical/ical-un.ics) | `BY` [Беларусь](https://www.calend.ru/ical/ical-belorus.ics) |
+| `SL` [Праздники славян](https://www.calend.ru/ical/ical-slav.ics) | `UA` [Украина](https://www.calend.ru/ical/ical-ukraine.ics) |
+| `PG` [Языческие праздники](https://www.calend.ru/ical/ical-pagan.ics) | `IL` [Израиль](https://www.calend.ru/ical/ical-Israel.ics) |
+| `CT` [Католические праздники](https://www.calend.ru/ical/ical-katolic.ics) | `KZ` [Казахстан](https://www.calend.ru/ical/ical-kazahstan.ics) |
+| `OR` [Православные праздники](https://www.calend.ru/ical/ical-orthodox.ics) | `KG` [Кыргызстан](https://www.calend.ru/ical/ical-kirgistan.ics) |
+| `JW` [Иудейские праздники](https://www.calend.ru/ical/ical-jew.ics) | `MD` [Молдова](https://www.calend.ru/ical/ical-moldova.ics) |
+| `BU` [Буддийские праздники](https://www.calend.ru/ical/ical-buddhism.ics) | `LV` [Латвия](https://www.calend.ru/ical/ical-latvia.ics) |
+| `ZO` [Праздники зороастризма](https://www.calend.ru/ical/ical-zoroastrianism.ics) | `DE` [Германия](https://www.calend.ru/ical/ical-germany.ics) |
+|  | `US` [США](https://www.calend.ru/ical/ical-usa.ics) |
 
-- [Праздники Международные](http://www.calend.ru/ical/ical-wholeworld.ics)
-- [Праздники Еврейские](http://www.calend.ru/ical/ical-jew.ics)
-- [Праздники Беларуси](http://www.calend.ru/ical/ical-belorus.ics)
-- [Праздники России](http://www.calend.ru/ical/ical-russtate.ics)
-- [Праздники Украины](http://www.calend.ru/ical/ical-ukraine.ics)
+### Собрать свой календарь
 
-### Добавить описания
+{% assign calend_gist = "https://gist.github.com/yalov/055e636e6bfc35c7d7b096aa8aa26c0d" %}
+<form action="{{ calend_gist }}/archive/master.zip" method="get" style="display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem;">
+  <button type="submit"><i class="fas fa-download" aria-hidden="true"></i> Скачать скрипт (ZIP)</button>
+  <a href="{{ calend_gist }}"><i class="fab fa-github" aria-hidden="true"></i> Код на GitHub Gist</a>
+</form>
 
-Однако в этих файлах про каждый праздник написано только одно предложение, хотя
-на самом сайте содержится полноценная история и описание каждого праздника.
-Следующий python-скрипт заменяет короткое описание праздников в `iCal` на полное описание с сайта, и сохраняет в новый файл.
-
-Скрипт использует [icalendar](http://pypi.python.org/pypi/icalendar) и работает с файлами `iCal` (.ics) через аргумент командной строки.
+Распакуйте архив и откройте терминал в папке с `calend-enrich.py`.
 
 ```bash
-pip install icalendar trafilatura colorama
-python proceed.py path/to/.ics
+python -m pip install icalendar requests trafilatura
+python calend-enrich.py --download 2027
 ```
 
-{% gist 055e636e6bfc35c7d7b096aa8aa26c0d %}
+Введите коды из таблицы, например `WW UN BY`. Чтобы скачать все календари, нажмите Enter.
+
+**Объедините файлы** и выберите, какие группы праздников убрать.
+
+```bash
+python calend-enrich.py --merge 2027
+```
+
+**Добавьте полные описания** праздников.
+
+```bash
+python calend-enrich.py 2027/merged.ics
+```
+
+Импортируйте `merged-out.ics` с полными описаниями в Google-календарь.
+
+### Другие команды
+
+```bash
+# Проверить даты на 2027 год
+python calend-enrich.py --check 2027 2027/merged.ics
+
+# Убрать группы праздников из готового календаря
+python calend-enrich.py --exclude 2027/merged.ics
+```
+
+Команда `--exclude 2027` предложит выбрать группы для каждого файла `.ics` в папке.
